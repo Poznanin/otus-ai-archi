@@ -1,0 +1,456 @@
+openapi: 3.0.3
+
+info:
+  title: TechnoMart — Recommendations API (AI Service)
+  version: 1.0.0
+  description: |
+    Спецификация API взаимодействия **BackEnd → AI Service** для онлайн-выдачи
+    рекомендаций с объяснениями (`POST /get_recommendation`).
+
+    **Синхронный каскад (SLA p95 ≤ 200 мс, LLM вне синхронного пути):**
+    1. BackEnd проверяет Redis-кеш по ключу `client_id + placement + контекст`;
+       при попадании возвращает кеш и не вызывает AI Service.
+    2. `Recommendation Controller` → `Context Builder` → `Experiment Assigner`
+       (вариант A/B) → `Candidate Retriever` (векторный поиск в VectorDB и другие
+       источники) → `Business Filter` (наличие и цена из сервиса обогащения,
+       уже купленное по 1C, корзина, маржа) → `Ranker` (LightGBM на CPU, версия
+       из Model Registry загружена заранее) → `Diversifier`.
+    3. `RAG Manager` собирает факты о товарах и `reason_code`, читает готовое
+       объяснение из SQL DB (персональные top-K / общие). `Prompt Template
+       Factory` онлайн подставляет факты в готовый текст или использует
+       fallback-шаблон.
+    4. LLM в синхронном пути не вызывается: общие и персональные объяснения
+       генерируются заранее офлайн-пайплайном (`Explanation Pipeline` →
+       `LLM Client` → `LLM Gateway`) и хранятся в SQL DB.
+
+    **Данные:** только обезличенные идентификаторы и контекст каталога;
+    персональные данные в запросе и ответе не передаются.
+  contact:
+    name: TechnoMart AI Architecture
+
+servers:
+  - url: https://ai-service.technomart.internal
+    description: Внутренний контур, BackEnd → AI Service (наружу не публикуется)
+
+tags:
+  - name: recommendations
+    description: Онлайн-выдача рекомендаций (каскад без LLM в синхронном пути)
+
+security:
+  - serviceToken: []
+
+paths:
+  /get_recommendation:
+    post:
+      tags:
+        - recommendations
+      operationId: getRecommendation
+      summary: Получить блок рекомендаций с готовыми объяснениями
+      description: |
+        Возвращает упорядоченный список товаров для указанного `placement`
+        (контекста каталога) с кодом причины и готовым текстом объяснения.
+
+        - Контекст передаётся в запросе целиком, чтобы уложиться в SLA p95 ≤ 200 мс.
+        - Стратегия подбора (источники кандидатов, фильтры, диверсификация)
+          выбирается внутри AI Service по `placement`.
+        - Объяснения заранее сгенерированы офлайн: для известных клиентов
+          используются персональные (top-K по клиенту), для новых и анонимных —
+          общие; если готового объяснения нет, `Prompt Template Factory`
+          подставляет факты в fallback-шаблон.
+        - При пустом результате после фильтров возвращается `200` с `items: []`
+          (виджет скрывает блок).
+        - Кеширование ответов выполняет BackEnd (Redis); при попадании в кеш
+          AI Service не вызывается.
+      x-sla:
+        p95-ms: 200
+        llm-in-sync-path: false
+      parameters:
+        - name: X-Request-Id
+          in: header
+          required: false
+          description: |
+            Идентификатор запроса (UUID) для сквозной трассировки.
+            Если не передан — генерируется AI Service.
+          schema:
+            type: string
+            format: uuid
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RecommendationRequest'
+            examples:
+              cart_authorized:
+                summary: Корзина (авторизованный клиент)
+                value:
+                  client_id: "b1c2d3e4-5f6a-7b8c-9d0e-1f2a3b4c5d6e"
+                  placement: cart
+                  cart_items:
+                    - item_id: "SKU-104578"
+                      qty: 1
+                    - item_id: "SKU-221903"
+                      qty: 2
+              product:
+                summary: Карточка товара
+                value:
+                  client_id: "b1c2d3e4-5f6a-7b8c-9d0e-1f2a3b4c5d6e"
+                  placement: product
+                  product_id: "SKU-104578"
+              category:
+                summary: Категория
+                value:
+                  client_id: "b1c2d3e4-5f6a-7b8c-9d0e-1f2a3b4c5d6e"
+                  placement: category
+                  category_id: "smartphones"
+              home_anonymous:
+                summary: Главная (анонимный покупатель)
+                value:
+                  placement: home
+      responses:
+        '200':
+          description: |
+            Блок рекомендаций с объяснениями. `items` может быть пустым
+            (например, после бизнес-фильтров не осталось кандидатов — блок скрывается).
+            Текст `explanation` присутствует всегда за счёт fallback-шаблона.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RecommendationResponse'
+              examples:
+                cart:
+                  summary: Корзина — персональное, общее и fallback-объяснение
+                  value:
+                    rec_id: "0f8fad5b-d9cb-469f-a165-70867728950e"
+                    variant: B
+                    model_version: "ranker-2026.12.1"
+                    items:
+                      - item_id: "SKU-307711"
+                        reason_code: cart_addon
+                        explanation: "Чехол-книжка подходит к смартфону из вашей корзины: есть в наличии, 1 490 ₽."
+                        explanation_source: personal
+                      - item_id: "SKU-118204"
+                        reason_code: bought_together
+                        explanation: "Защитное стекло часто покупают вместе с этим смартфоном: в наличии, 790 ₽."
+                        explanation_source: general
+                      - item_id: "SKU-450901"
+                        reason_code: popular
+                        explanation: "Популярный товар категории «Аксессуары»: 2 290 ₽, есть в наличии."
+                        explanation_source: template
+        '400':
+          description: |
+            Ошибка валидации запроса: не передан или неизвестен `placement`,
+            для `placement=cart` отсутствует или пуст `cart_items`,
+            не передан обязательный для `placement` контекст
+            (`category_id`, `product_id`, `client_id`).
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: invalid_request
+                message: "Для placement=cart поле cart_items обязательно и не может быть пустым"
+                request_id: "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b"
+                details:
+                  - field: cart_items
+                    message: "Поле обязательно для placement=cart"
+        '500':
+          description: |
+            Внутренняя ошибка AI Service. BackEnd деградирует: отдаёт кеш/популярные
+            товары без персонализации или скрывает блок, не блокируя страницу.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: internal_error
+                message: "Внутренняя ошибка AI Service"
+                request_id: "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b"
+        '503':
+          description: |
+            Сервис временно недоступен или перегружен (деградация зависимости,
+            например VectorDB или сервиса обогащения). BackEnd отдаёт кеш /
+            популярные товары или скрывает блок.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: service_unavailable
+                message: "AI Service временно недоступен"
+                request_id: "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b"
+        '504':
+          description: |
+            Превышен бюджет времени ответа (дедлайн ≤ 200 мс): AI Service не успел
+            сформировать ответ. BackEnd деградирует: кеш / популярные товары без
+            персонализации / скрыть блок.
+          headers:
+            X-Request-Id:
+              $ref: '#/components/headers/X-Request-Id'
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+              example:
+                code: deadline_exceeded
+                message: "Превышен дедлайн обработки запроса"
+                request_id: "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b"
+
+components:
+  securitySchemes:
+    serviceToken:
+      type: http
+      scheme: bearer
+      description: Сервисный токен BackEnd для вызова AI Service (внутренний контур)
+
+  headers:
+    X-Request-Id:
+      description: Идентификатор запроса для трассировки (эхо заголовка запроса или новый UUID)
+      schema:
+        type: string
+        format: uuid
+
+  schemas:
+    Placement:
+      type: string
+      description: |
+        Контекст каталога, в котором запрашивается блок рекомендаций.
+        Определяет стратегию подбора внутри AI Service:
+        - `home` — главная страница;
+        - `category` — страница категории (нужен `category_id`);
+        - `product` — карточка товара (нужен `product_id`);
+        - `cart` — корзина (нужен непустой `cart_items`);
+        - `push` — пуш-уведомление (нужен `client_id`);
+        - `offline` — офлайн-выдача (нужен `client_id`).
+      enum:
+        - home
+        - category
+        - product
+        - cart
+        - push
+        - offline
+      example: cart
+
+    RecommendationRequest:
+      type: object
+      description: |
+        Запрос BackEnd к AI Service. Обязательные поля зависят от `placement`
+        (см. `x-conditional-required`). `client_id` — обезличенный идентификатор,
+        персональные данные в запросе не передаются.
+      required:
+        - placement
+      properties:
+        client_id:
+          type: string
+          maxLength: 64
+          description: |
+            Обезличенный идентификатор клиента (UUID или хэш), не содержит ПДн.
+            Не передаётся для анонимного покупателя — AI Service использует общие
+            предгенерированные объяснения. Обязателен для `placement=push` и
+            `placement=offline`.
+          example: "b1c2d3e4-5f6a-7b8c-9d0e-1f2a3b4c5d6e"
+        placement:
+          $ref: '#/components/schemas/Placement'
+        category_id:
+          type: string
+          maxLength: 64
+          description: Идентификатор категории каталога Bitrix. Обязателен при `placement=category`.
+          example: "smartphones"
+        product_id:
+          type: string
+          maxLength: 64
+          description: Идентификатор (SKU) товара, для которого показывается блок. Обязателен при `placement=product`.
+          example: "SKU-104578"
+        cart_items:
+          type: array
+          minItems: 1
+          maxItems: 100
+          description: |
+            Состав корзины. Обязателен при `placement=cart`. Для других `placement`
+            может передаваться дополнительно: чтобы исключить уже добавленное
+            в корзину и учесть совместные покупки.
+          items:
+            $ref: '#/components/schemas/CartItem'
+        query:
+          type: string
+          maxLength: 256
+          description: Поисковая фраза (контекст текущего поиска), если есть.
+          example: "беспроводные наушники"
+      x-conditional-required:
+        category:
+          - category_id
+        product:
+          - product_id
+        cart:
+          - cart_items
+        push:
+          - client_id
+        offline:
+          - client_id
+
+    CartItem:
+      type: object
+      required:
+        - item_id
+        - qty
+      properties:
+        item_id:
+          type: string
+          maxLength: 64
+          description: Идентификатор (SKU) товара в корзине.
+          example: "SKU-104578"
+        qty:
+          type: integer
+          minimum: 1
+          maximum: 999
+          description: Количество единиц товара.
+          example: 1
+
+    RecommendationResponse:
+      type: object
+      required:
+        - rec_id
+        - variant
+        - model_version
+        - items
+      properties:
+        rec_id:
+          type: string
+          format: uuid
+          description: |
+            Идентификатор выдачи. Используется для логирования показов и кликов
+            (события «показали → клик / корзина / покупка»), анализа A/B
+            и обратной связи.
+          example: "0f8fad5b-d9cb-469f-a165-70867728950e"
+        variant:
+          type: string
+          description: Вариант A/B-эксперимента, назначенный Experiment Assigner.
+          enum:
+            - A
+            - B
+          example: B
+        model_version:
+          type: string
+          description: |
+            Версия модели ранжирования (LightGBM), заранее загруженная из
+            Model Registry. В синхронном запросе Model Registry не вызывается.
+          example: "ranker-2026.12.1"
+        items:
+          type: array
+          description: |
+            Упорядоченный список рекомендаций (порядок = позиция в блоке).
+            Может быть пустым, если после фильтров не осталось кандидатов.
+          items:
+            $ref: '#/components/schemas/RecommendedItem'
+
+    RecommendedItem:
+      type: object
+      required:
+        - item_id
+        - reason_code
+        - explanation
+        - explanation_source
+      properties:
+        item_id:
+          type: string
+          maxLength: 64
+          description: Идентификатор (SKU) рекомендованного товара.
+          example: "SKU-307711"
+        reason_code:
+          type: string
+          description: |
+            Код причины рекомендации (зачем показан товар). Используется для
+            аналитики и выбора/подстановки объяснения:
+            - `similar_taste` — похоже на вкус клиента (вектор вкуса);
+            - `similar_products` — похожие товары (векторная близость);
+            - `bought_together` — часто покупают вместе;
+            - `cart_addon` — дополняет корзину;
+            - `category_bestseller` — популярный товар категории;
+            - `popular` — популярный товар (в т. ч. для новых/анонимных клиентов).
+          enum:
+            - similar_taste
+            - similar_products
+            - bought_together
+            - cart_addon
+            - category_bestseller
+            - popular
+          example: cart_addon
+        explanation:
+          type: string
+          maxLength: 1000
+          description: |
+            Готовый текст объяснения с подставленными фактами (цена, наличие и т. п.).
+            Источник — предгенерированный текст (персональный или общий) либо
+            fallback-шаблон; LLM в онлайне не вызывается.
+          example: "Чехол-книжка подходит к смартфону из вашей корзины: есть в наличии, 1 490 ₽."
+        explanation_source:
+          type: string
+          description: |
+            Источник объяснения:
+            - `personal` — персональное предгенерированное (top-K по клиенту, офлайн-пайплайн);
+            - `general` — общее предгенерированное (для новых и анонимных клиентов);
+            - `template` — fallback-шаблон Prompt Template Factory
+              (готового объяснения не нашлось).
+          enum:
+            - personal
+            - general
+            - template
+          example: personal
+
+    ErrorResponse:
+      type: object
+      required:
+        - code
+        - message
+        - request_id
+      properties:
+        code:
+          type: string
+          description: Машиночитаемый код ошибки.
+          enum:
+            - invalid_request
+            - internal_error
+            - service_unavailable
+            - deadline_exceeded
+          example: invalid_request
+        message:
+          type: string
+          description: Человекочитаемое описание ошибки.
+          example: "Для placement=cart поле cart_items обязательно"
+        request_id:
+          type: string
+          format: uuid
+          description: Идентификатор запроса для трассировки.
+          example: "6f1c2a3b-4d5e-4f60-8a7b-9c0d1e2f3a4b"
+        details:
+          type: array
+          description: Детализация ошибок валидации по полям (для `invalid_request`).
+          items:
+            $ref: '#/components/schemas/FieldError'
+
+    FieldError:
+      type: object
+      required:
+        - field
+        - message
+      properties:
+        field:
+          type: string
+          description: Имя поля запроса, в котором ошибка.
+          example: cart_items
+        message:
+          type: string
+          description: Описание ошибки по полю.
+          example: "Поле обязательно для placement=cart"
