@@ -1,0 +1,269 @@
+<mxfile host="Electron">
+  <diagram name="C3 Component Diagram" id="C3AIServiceTechnoMart">
+    <mxGraphModel dx="13811" dy="8702" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3700" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="boundary_ai" parent="1" style="swimlane;html=1;dashed=1;dashPattern=8 8;startSize=34;rounded=0;fillColor=none;strokeColor=#666666;fontColor=#555555;fontSize=15;align=left;verticalAlign=top;spacingLeft=14;spacingTop=6;container=0;collapsible=0;" value="AI Service [Container: Python]" vertex="1">
+          <mxGeometry height="310" width="3280" x="370" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="group_request" parent="1" style="rounded=0;html=1;dashed=1;dashPattern=4 4;fillColor=none;strokeColor=#7FC4EA;fontColor=#1B6FA8;fontSize=12;align=right;verticalAlign=top;spacingRight=10;spacingTop=4;container=0;collapsible=0;recursiveResize=0;" value="Запрос и контекст" vertex="1">
+          <mxGeometry height="222" width="930" x="390" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="group_selection" parent="1" style="rounded=0;html=1;dashed=1;dashPattern=4 4;fillColor=none;strokeColor=#7FC4EA;fontColor=#1B6FA8;fontSize=12;align=right;verticalAlign=top;spacingRight=10;spacingTop=4;container=0;collapsible=0;recursiveResize=0;" value="Подбор и порядок" vertex="1">
+          <mxGeometry height="222" width="1270" x="1380" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="group_explanation" parent="1" style="rounded=0;html=1;dashed=1;dashPattern=4 4;fillColor=none;strokeColor=#7FC4EA;fontColor=#1B6FA8;fontSize=12;align=right;verticalAlign=top;spacingRight=10;spacingTop=4;container=0;collapsible=0;recursiveResize=0;" value="Объяснение (онлайн)" vertex="1">
+          <mxGeometry height="222" width="620" x="2700" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="group_async" parent="1" style="rounded=0;html=1;dashed=1;dashPattern=4 4;fillColor=none;strokeColor=#8C8496;fontColor=#5B5366;fontSize=12;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;container=0;collapsible=0;recursiveResize=0;" value="LLM (вне SLA)" vertex="1">
+          <mxGeometry height="222" width="300" x="3340" y="78" as="geometry" />
+        </mxCell>
+        <mxCell id="boundary_llm" parent="1" style="rounded=0;arcSize=4;html=1;dashed=1;dashPattern=6 4;fillColor=#E8F5E9;strokeColor=#2E7D32;fontColor=#1B5E20;fontSize=12;align=left;verticalAlign=top;spacingLeft=12;spacingTop=6;labelBackgroundColor=#E8F5E9;container=0;collapsible=0;" value="Приватная LLM в облаке" vertex="1">
+          <mxGeometry height="250" width="340" x="3300" y="360" as="geometry" />
+        </mxCell>
+        <object placeholders="1" c4Name="Recommendation Controller" c4Type="Component" c4Technology="Python, FastAPI" c4Description="Вход AI Service: принимает /get_recommendation, проверяет запрос, контролирует бюджет 200 мс" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_controller">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="410" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Context Builder" c4Type="Component" c4Technology="Python" c4Description="Собирает контекст: страница, категория, товар, корзина, обезличенный client_id" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_context">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="740" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Experiment Assigner" c4Type="Component" c4Technology="Python" c4Description="Определяет вариант A/B для запроса" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_experiment">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="1070" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Candidate Retriever" c4Type="Component" c4Technology="Python, Qdrant client" c4Description="Получает из VectorDB вектор вкуса клиента и кандидатов: похожие товары, «покупают вместе», популярное" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_retriever">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="1400" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Business Filter" c4Type="Component" c4Technology="Python" c4Description="Убирает отсутствующие, уже купленные и добавленные в корзину товары" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_filter">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="1730" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Ranker" c4Type="Component" c4Technology="Python, LightGBM" c4Description="Оценивает каждого кандидата моделью текущей версии" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_ranker">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="2060" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Diversifier" c4Type="Component" c4Technology="Python" c4Description="Ограничивает повторение брендов и категорий, задаёт итоговый порядок" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_diversifier">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="2390" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="RAG Manager" c4Type="Component" c4Technology="Python" c4Description="Собирает факты о товарах и причину, берёт готовое объяснение из SQL DB" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_rag">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="2720" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Prompt Template Factory" c4Type="Component" c4Technology="Python, Jinja2" c4Description="Онлайн: подставляет факты в готовое объяснение; офлайн: строит промпты для LLM" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_prompt">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="3050" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="LLM Client" c4Type="Component" c4Technology="Python" c4Description="Асинхронно вызывает LLM Gateway только для офлайн-генерации (вне SLA)" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;&lt;font color=&quot;#083F75&quot;&gt;%c4Name%&lt;/font&gt;&lt;/b&gt;&lt;/font&gt;&lt;div&gt;&lt;font color=&quot;#083F75&quot;&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/font&gt;&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#1B4F72&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="comp_llm_client">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#63BEF2;fontColor=#083F75;align=center;arcSize=10;strokeColor=#23A2D9;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="3380" y="110" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="BackEnd" c4Type="Container" c4Technology="Python, FastAPI" c4Description="API рекомендаций: /get_recommendation, placement, кеш, SLA ≤ 200 мс" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ext_backend">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="190" width="260" x="-40" y="100" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="VectorDB" c4Type="Container" c4Technology="Qdrant / pgvector" c4Description="Эмбеддинги &gt; 50 000 SKU и векторы интересов клиентов" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ext_vector_db">
+          <mxCell parent="1" style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=0;" vertex="1">
+            <mxGeometry height="160" width="230" x="1400" y="400" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Model Registry" c4Type="Container" c4Technology="S3 / MLflow" c4Description="Версии и артефакты моделей, метрики качества, откат" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ext_registry">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="2060" y="-220" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Explanation Pipeline" c4Type="Container" c4Technology="Python, Airflow" c4Description="Офлайн-генерация общих и персональных объяснений (вне SLA)" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ext_expl_pipeline">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="3380" y="-220" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="LLM Gateway (приватная LLM)" c4Type="Container" c4Technology="Облачный инстанс" c4Description="Офлайн-генерация общих и персональных объяснений по обезличенному промпту" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ext_llm_gw">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="3380" y="400" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="Сервис обогащения товаров" c4Type="Container" c4Technology="Python, Redis" c4Description="Кеширует карточки товаров; при промахе кеша читает каталог из SQL DB" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ext_enrichment">
+          <mxCell parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;labelBackgroundColor=none;fillColor=#23A2D9;fontColor=#ffffff;align=center;arcSize=10;strokeColor=#0E7DAD;metaEdit=1;resizable=0;roundedPerimeter=1;points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];" vertex="1">
+            <mxGeometry height="170" width="230" x="2065" y="390" as="geometry" />
+          </mxCell>
+        </object>
+        <object placeholders="1" c4Name="SQL DB рекомендаций" c4Type="Container" c4Technology="PostgreSQL" c4Description="Карточки товаров, признаки, рекомендации и готовые объяснения (общие и персональные)" label="&lt;font style=&quot;font-size: 15px&quot;&gt;&lt;b&gt;%c4Name%&lt;/b&gt;&lt;/font&gt;&lt;div&gt;[%c4Type%:&amp;nbsp;%c4Technology%]&lt;/div&gt;&lt;br&gt;&lt;div&gt;&lt;font style=&quot;font-size: 10px&quot;&gt;&lt;font color=&quot;#E6E6E6&quot;&gt;%c4Description%&lt;/font&gt;&lt;/div&gt;" id="ext_sql_db">
+          <mxCell parent="1" style="shape=cylinder3;size=15;whiteSpace=wrap;html=1;boundedLbl=1;rounded=0;labelBackgroundColor=none;fillColor=#23A2D9;fontSize=12;fontColor=#ffffff;align=center;strokeColor=#0E7DAD;metaEdit=1;points=[[0.5,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.5,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];resizable=0;" vertex="1">
+            <mxGeometry height="170" width="230" x="2470" y="580" as="geometry" />
+          </mxCell>
+        </object>
+        <mxCell id="e_backend_controller" edge="1" parent="1" source="ext_backend" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_controller">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_backend_controller" connectable="0" parent="e_backend_controller" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="POST /get_recommendation" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_controller_context" edge="1" parent="1" source="comp_controller" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_context">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_controller_context" connectable="0" parent="e_controller_context" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="запрос" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_context_experiment" edge="1" parent="1" source="comp_context" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_experiment">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_context_experiment" connectable="0" parent="e_context_experiment" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="контекст" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_experiment_retriever" edge="1" parent="1" source="comp_experiment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_retriever">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_experiment_retriever" connectable="0" parent="e_experiment_retriever" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="вариант A/B" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_retriever_filter" edge="1" parent="1" source="comp_retriever" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_filter">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_retriever_filter" connectable="0" parent="e_retriever_filter" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="кандидаты" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_filter_ranker" edge="1" parent="1" source="comp_filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_ranker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_filter_ranker" connectable="0" parent="e_filter_ranker" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="после фильтра" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ranker_diversifier" edge="1" parent="1" source="comp_ranker" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_diversifier">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_ranker_diversifier" connectable="0" parent="e_ranker_diversifier" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="по оценке" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_diversifier_rag" edge="1" parent="1" source="comp_diversifier" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_rag">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_diversifier_rag" connectable="0" parent="e_diversifier_rag" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="выдача" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rag_prompt" edge="1" parent="1" source="comp_rag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_prompt">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_rag_prompt" connectable="0" parent="e_rag_prompt" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="факты и текст" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_prompt_llm" edge="1" parent="1" source="comp_prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#7F8C8D;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_llm_client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_prompt_llm" connectable="0" parent="e_prompt_llm" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="офлайн-промпт" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_prompt_controller" edge="1" parent="1" source="comp_prompt" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_controller">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="3165" y="70" />
+              <mxPoint x="525" y="70" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_prompt_controller" connectable="0" parent="e_prompt_controller" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="блок рекомендаций с объяснениями" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_retriever_vector" edge="1" parent="1" source="comp_retriever" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="ext_vector_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_retriever_vector" connectable="0" parent="e_retriever_vector" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="поиск ближайших" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="88" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_registry_ranker" edge="1" parent="1" source="ext_registry" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;entryPerimeter=0;exitPerimeter=0;" target="comp_ranker">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_registry_ranker" connectable="0" parent="e_registry_ranker" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="модель / откат" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="45" y="-50" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_llm_gateway" edge="1" parent="1" source="comp_llm_client" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="ext_llm_gw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_llm_gateway" connectable="0" parent="e_llm_gateway" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="обезличенный промпт" vertex="1">
+          <mxGeometry relative="1" x="-0.6" as="geometry">
+            <mxPoint x="-100" y="7" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_filter_enrichment" edge="1" parent="1" source="comp_filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;" target="ext_enrichment">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1710" y="279.99999999999955" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_filter_enrichment" connectable="0" parent="e_filter_enrichment" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="наличие, цена" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="86" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rag_enrichment" edge="1" parent="1" source="comp_rag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.25;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;" target="ext_enrichment">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="2700" y="279.99999999999955" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l_rag_enrichment" connectable="0" parent="e_rag_enrichment" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="факты о товарах" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-88" y="-16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_enrichment_sql" edge="1" parent="1" source="ext_enrichment" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;entryPerimeter=0;" target="ext_sql_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_rag_sql" edge="1" parent="1" source="comp_rag" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.75;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;exitPerimeter=0;" target="ext_sql_db">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_rag_sql" connectable="0" parent="e_rag_sql" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="готовые объяснения (общие / персональные)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_pipeline_client" edge="1" parent="1" source="ext_expl_pipeline" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;dashed=1;dashPattern=6 4;strokeColor=#7F8C8D;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;fontSize=11;startSize=8;endSize=8;labelBackgroundColor=page;labelPadding=0 4;" target="comp_llm_client">
+          <mxGeometry relative="1" x="-0.1" as="geometry" />
+        </mxCell>
+        <mxCell id="l_pipeline_client" connectable="0" parent="e_pipeline_client" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=11;labelBackgroundColor=page;labelPadding=0 4;" value="офлайн-задание (вне SLA)" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="-100" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
